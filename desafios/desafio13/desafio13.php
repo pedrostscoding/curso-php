@@ -23,41 +23,47 @@
             <input type="submit" value="Sacar">
         </form>
         <?php
-
-        if (isset($_POST['valor'])) {
-        $valorReal = (int) $_POST['valor'];
+        function quantidadeNota(int $valorReal, int $denominacao) : int {
+            return intdiv($valorReal, $denominacao);
+        }
         
-        if ($valorReal <= 0 || $valorReal % 5 !== 0) {
+        function calcularResto(int $valorReal, int $denominacao): int
+        {
+            return $valorReal % $denominacao;
+        }
+        
+  if (isset($_POST['valor'])) {
+    $valorReal = (int) $_POST['valor'];
+
+    if ($valorReal <= 0 || $valorReal % 5 !== 0) {
         echo "Não foi possível sacar este valor";
-        } else { 
-            $valorReal = $_POST['valor'];
+    } else {
+        $cemReais = quantidadeNota($valorReal, 100);
+        $resto = calcularResto($valorReal, 100);
 
-            $cemReais = intdiv($valorReal, 100);
-            $resto = $valorReal % 100;
+        $cinquentaReais = quantidadeNota($resto, 50);
+        $resto = calcularResto($resto, 50);
 
-            $cinquentaReais = intdiv($resto, 50);
-            $resto = $resto % 50;
+        $dezReais = quantidadeNota($resto, 10);
+        $resto = calcularResto($resto, 10);
 
-            $dezReais = intdiv($resto, 10);
-            $resto = $resto % 10;
+        $cincoReais = quantidadeNota($resto, 5);
 
-            $cincoReais = intdiv($resto, 5);
-
-            echo "<h1>Saque de R$ " . number_format($valorReal, 2, ",", ".") . " realizado<br></h1>";
-            echo "O site eletrônico vai te entregar as seguintes notas: <br>";
-        }
-        }
+        echo "<h1>Saque de R$ " . number_format($valorReal, 2, ",", ".") . " realizado</h1>";
+        echo "O caixa eletrônico vai te entregar as seguintes notas:<br>";
+    }
+}
         ?>
 
-            <ul>
-                <li><img class="cedulas" src="imgs/cem.jpg" alt="nota de cem">x<?=$cemReais?></li>
-                <li><img class="cedulas" src="imgs/cinquenta-removebg.png" alt="nota de cinquenta">x<?= $cinquentaReais ?></li>
-                <li><img class="cedulas" src="imgs/Anverso_da_cédula_de_10_reais.png" alt="nota de dez">x<?= $dezReais ?></li>
-                <li><img class="cedulas" src="imgs/cinco-removebg.png" alt="nota de cinco">x<?= $cincoReais ?></li>
-            </ul>
+        <ul>
+            <li><img class="cedulas" src="imgs/cem.jpg" alt="nota de cem">x<?= $cemReais ?></li>
+            <li><img class="cedulas" src="imgs/cinquenta-removebg.png" alt="nota de cinquenta">x<?= $cinquentaReais ?></li>
+            <li><img class="cedulas" src="imgs/Anverso_da_cédula_de_10_reais.png" alt="nota de dez">x<?= $dezReais ?></li>
+            <li><img class="cedulas" src="imgs/cinco-removebg.png" alt="nota de cinco">x<?= $cincoReais ?></li>
+        </ul>
 
         <?php
-        
+
         ?>
     </main>
 </body>
